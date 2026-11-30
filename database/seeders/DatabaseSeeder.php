@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
             \Database\Seeders\BrandSeeder::class,
             \Database\Seeders\TypeSeeder::class,
             \Database\Seeders\OemSeeder::class,
+            \Database\Seeders\ClassificationSeeder::class,
         ]);
     }
 }

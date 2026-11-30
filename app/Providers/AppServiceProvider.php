@@ -21,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Contracts\Repositories\BrandRepositoryInterface::class, \App\Repositories\BrandRepository::class);
         $this->app->bind(\App\Contracts\Repositories\TypeRepositoryInterface::class, \App\Repositories\TypeRepository::class);
         $this->app->bind(\App\Contracts\Repositories\OemRepositoryInterface::class, \App\Repositories\OemRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\ClassificationRepositoryInterface::class, \App\Repositories\ClassificationRepository::class);
     }
 
     /**
@@ -34,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Brand::class, \App\Policies\BrandPolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\ItemType::class, \App\Policies\TypePolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Oem::class, \App\Policies\OemPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Classification::class, \App\Policies\ClassificationPolicy::class);
 
         $this->configureDefaults();
     }

@@ -44,6 +44,12 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['permission:oems.create'])->post('oems', [\App\Http\Controllers\OemController::class, 'store'])->name('oems.store');
     Route::middleware(['permission:oems.edit'])->put('oems/{oem}', [\App\Http\Controllers\OemController::class, 'update'])->name('oems.update');
     Route::middleware(['permission:oems.delete'])->delete('oems/{oem}', [\App\Http\Controllers\OemController::class, 'destroy'])->name('oems.destroy');
+
+    // CLASSIFICATIONS
+    Route::middleware(['permission:classifications.view'])->get('classifications', [\App\Http\Controllers\ClassificationController::class, 'index'])->name('classifications.index');
+    Route::middleware(['permission:classifications.create'])->post('classifications', [\App\Http\Controllers\ClassificationController::class, 'store'])->name('classifications.store');
+    Route::middleware(['permission:classifications.edit'])->put('classifications/{classification}', [\App\Http\Controllers\ClassificationController::class, 'update'])->name('classifications.update');
+    Route::middleware(['permission:classifications.delete'])->delete('classifications/{classification}', [\App\Http\Controllers\ClassificationController::class, 'destroy'])->name('classifications.destroy');
 });
 
 require __DIR__.'/settings.php';

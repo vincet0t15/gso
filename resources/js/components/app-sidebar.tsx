@@ -14,6 +14,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { index as brandsIndex } from '@/routes/brands';
+import { index as classificationsIndex } from '@/routes/classifications';
 import { dashboard } from '@/routes';
 import { index as modelsIndex } from '@/routes/models';
 import { index as oemsIndex } from '@/routes/oems';
@@ -46,6 +47,11 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Brands',
         href: brandsIndex(),
+        icon: Tag,
+    },
+    {
+        title: 'Classifications',
+        href: classificationsIndex(),
         icon: Tag,
     },
     {
