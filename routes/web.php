@@ -45,11 +45,31 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['permission:oems.edit'])->put('oems/{oem}', [\App\Http\Controllers\OemController::class, 'update'])->name('oems.update');
     Route::middleware(['permission:oems.delete'])->delete('oems/{oem}', [\App\Http\Controllers\OemController::class, 'destroy'])->name('oems.destroy');
 
+    // ITEMS
+    Route::middleware(['permission:items.view'])->get('items', [\App\Http\Controllers\ItemController::class, 'index'])->name('items.index');
+    Route::middleware(['permission:items.create'])->get('items/create', [\App\Http\Controllers\ItemController::class, 'create'])->name('items.create');
+    Route::middleware(['permission:items.create'])->post('items', [\App\Http\Controllers\ItemController::class, 'store'])->name('items.store');
+    Route::middleware(['permission:items.edit'])->get('items/{item}/edit', [\App\Http\Controllers\ItemController::class, 'edit'])->name('items.edit');
+    Route::middleware(['permission:items.edit'])->put('items/{item}', [\App\Http\Controllers\ItemController::class, 'update'])->name('items.update');
+    Route::middleware(['permission:items.delete'])->delete('items/{item}', [\App\Http\Controllers\ItemController::class, 'destroy'])->name('items.destroy');
+
     // CLASSIFICATIONS
     Route::middleware(['permission:classifications.view'])->get('classifications', [\App\Http\Controllers\ClassificationController::class, 'index'])->name('classifications.index');
     Route::middleware(['permission:classifications.create'])->post('classifications', [\App\Http\Controllers\ClassificationController::class, 'store'])->name('classifications.store');
     Route::middleware(['permission:classifications.edit'])->put('classifications/{classification}', [\App\Http\Controllers\ClassificationController::class, 'update'])->name('classifications.update');
     Route::middleware(['permission:classifications.delete'])->delete('classifications/{classification}', [\App\Http\Controllers\ClassificationController::class, 'destroy'])->name('classifications.destroy');
+
+    // CATEGORIES
+    Route::middleware(['permission:categories.view'])->get('categories', [\App\Http\Controllers\CategoryController::class, 'index'])->name('categories.index');
+    Route::middleware(['permission:categories.create'])->post('categories', [\App\Http\Controllers\CategoryController::class, 'store'])->name('categories.store');
+    Route::middleware(['permission:categories.edit'])->put('categories/{category}', [\App\Http\Controllers\CategoryController::class, 'update'])->name('categories.update');
+    Route::middleware(['permission:categories.delete'])->delete('categories/{category}', [\App\Http\Controllers\CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    // UNITS
+    Route::middleware(['permission:units.view'])->get('units', [\App\Http\Controllers\UnitController::class, 'index'])->name('units.index');
+    Route::middleware(['permission:units.create'])->post('units', [\App\Http\Controllers\UnitController::class, 'store'])->name('units.store');
+    Route::middleware(['permission:units.edit'])->put('units/{unit}', [\App\Http\Controllers\UnitController::class, 'update'])->name('units.update');
+    Route::middleware(['permission:units.delete'])->delete('units/{unit}', [\App\Http\Controllers\UnitController::class, 'destroy'])->name('units.destroy');
 });
 
 require __DIR__.'/settings.php';

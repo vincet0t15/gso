@@ -14,7 +14,10 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { index as brandsIndex } from '@/routes/brands';
+import { index as itemsIndex } from '@/routes/items';
+import { index as categoriesIndex } from '@/routes/categories';
 import { index as classificationsIndex } from '@/routes/classifications';
+import { index as unitsIndex } from '@/routes/units';
 import { dashboard } from '@/routes';
 import { index as modelsIndex } from '@/routes/models';
 import { index as oemsIndex } from '@/routes/oems';
@@ -28,6 +31,11 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Item Catalog',
+        href: itemsIndex(),
+        icon: Tag,
     },
     {
         title: 'Offices',
@@ -52,6 +60,16 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Classifications',
         href: classificationsIndex(),
+        icon: Tag,
+    },
+    {
+        title: 'Categories',
+        href: categoriesIndex(),
+        icon: Tag,
+    },
+    {
+        title: 'Units',
+        href: unitsIndex(),
         icon: Tag,
     },
     {

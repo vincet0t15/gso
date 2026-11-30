@@ -128,12 +128,33 @@ class RoleSeeder extends Seeder
             'oems.delete',
             'oems.manage',
 
+            // Items permissions
+            'items.view',
+            'items.create',
+            'items.edit',
+            'items.delete',
+            'items.manage',
+
             // Classifications permissions
             'classifications.view',
             'classifications.create',
             'classifications.edit',
             'classifications.delete',
             'classifications.manage',
+
+            // Categories permissions
+            'categories.view',
+            'categories.create',
+            'categories.edit',
+            'categories.delete',
+            'categories.manage',
+
+            // Units permissions
+            'units.view',
+            'units.create',
+            'units.edit',
+            'units.delete',
+            'units.manage',
 
             // Employment Status permissions
             'employment_statuses.view',

@@ -22,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Contracts\Repositories\TypeRepositoryInterface::class, \App\Repositories\TypeRepository::class);
         $this->app->bind(\App\Contracts\Repositories\OemRepositoryInterface::class, \App\Repositories\OemRepository::class);
         $this->app->bind(\App\Contracts\Repositories\ClassificationRepositoryInterface::class, \App\Repositories\ClassificationRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\ItemRepositoryInterface::class, \App\Repositories\ItemRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\CategoryRepositoryInterface::class, \App\Repositories\CategoryRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\UnitRepositoryInterface::class, \App\Repositories\UnitRepository::class);
     }
 
     /**
@@ -36,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Gate::policy(\App\Models\ItemType::class, \App\Policies\TypePolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Oem::class, \App\Policies\OemPolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Classification::class, \App\Policies\ClassificationPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Item::class, \App\Policies\ItemPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Category::class, \App\Policies\CategoryPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Unit::class, \App\Policies\UnitPolicy::class);
 
         $this->configureDefaults();
     }
