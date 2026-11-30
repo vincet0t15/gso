@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Providers;
+
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        $this->app->bind(\App\Contracts\Repositories\OfficeRepositoryInterface::class, \App\Repositories\OfficeRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\PositionRepositoryInterface::class, \App\Repositories\PositionRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\ModelRepositoryInterface::class, \App\Repositories\ModelRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\BrandRepositoryInterface::class, \App\Repositories\BrandRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\TypeRepositoryInterface::class, \App\Repositories\TypeRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\OemRepositoryInterface::class, \App\Repositories\OemRepository::class);
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Office::class, \App\Policies\OfficePolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Position::class, \App\Policies\PositionPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\ItemModel::class, \App\Policies\ModelPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Brand::class, \App\Policies\BrandPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\ItemType::class, \App\Policies\TypePolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\Oem::class, \App\Policies\OemPolicy::class);
+
+        $this->configureDefaults();
+    }
+
+    /**
+     * Configure default behaviors for production-ready applications.
+     */
+    protected function configureDefaults(): void
+    {
+        Date::use(CarbonImmutable::class);
+
+        DB::prohibitDestructiveCommands(
+            app()->isProduction(),
+        );
+
+        Password::defaults(fn (): ?Password => app()->isProduction()
+            ? Password::min(12)
+                ->mixedCase()
+                ->letters()
+                ->numbers()
+                ->symbols()
+                ->uncompromised()
+            : null,
+        );
+    }
+}

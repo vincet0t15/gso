@@ -1,0 +1,49 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::inertia('/', 'welcome')->name('home');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+});
+
+Route::middleware(['auth'])->group(function () {
+    // OFFICES
+    Route::middleware(['permission:offices.view'])->get('offices', [\App\Http\Controllers\OfficeController::class, 'index'])->name('offices.index');
+    Route::middleware(['permission:offices.create'])->post('offices', [\App\Http\Controllers\OfficeController::class, 'store'])->name('offices.store');
+    Route::middleware(['permission:offices.edit'])->put('offices/{office}', [\App\Http\Controllers\OfficeController::class, 'update'])->name('offices.update');
+    Route::middleware(['permission:offices.delete'])->delete('offices/{office}', [\App\Http\Controllers\OfficeController::class, 'destroy'])->name('offices.destroy');
+
+    // POSITIONS
+    Route::middleware(['permission:positions.view'])->get('positions', [\App\Http\Controllers\PositionController::class, 'index'])->name('positions.index');
+    Route::middleware(['permission:positions.create'])->post('positions', [\App\Http\Controllers\PositionController::class, 'store'])->name('positions.store');
+    Route::middleware(['permission:positions.edit'])->put('positions/{position}', [\App\Http\Controllers\PositionController::class, 'update'])->name('positions.update');
+    Route::middleware(['permission:positions.delete'])->delete('positions/{position}', [\App\Http\Controllers\PositionController::class, 'destroy'])->name('positions.destroy');
+
+    // MODELS
+    Route::middleware(['permission:models.view'])->get('models', [\App\Http\Controllers\ModelController::class, 'index'])->name('models.index');
+    Route::middleware(['permission:models.create'])->post('models', [\App\Http\Controllers\ModelController::class, 'store'])->name('models.store');
+    Route::middleware(['permission:models.edit'])->put('models/{model}', [\App\Http\Controllers\ModelController::class, 'update'])->name('models.update');
+    Route::middleware(['permission:models.delete'])->delete('models/{model}', [\App\Http\Controllers\ModelController::class, 'destroy'])->name('models.destroy');
+
+    // BRANDS
+    Route::middleware(['permission:brands.view'])->get('brands', [\App\Http\Controllers\BrandController::class, 'index'])->name('brands.index');
+    Route::middleware(['permission:brands.create'])->post('brands', [\App\Http\Controllers\BrandController::class, 'store'])->name('brands.store');
+    Route::middleware(['permission:brands.edit'])->put('brands/{brand}', [\App\Http\Controllers\BrandController::class, 'update'])->name('brands.update');
+    Route::middleware(['permission:brands.delete'])->delete('brands/{brand}', [\App\Http\Controllers\BrandController::class, 'destroy'])->name('brands.destroy');
+
+    // TYPES
+    Route::middleware(['permission:types.view'])->get('types', [\App\Http\Controllers\TypeController::class, 'index'])->name('types.index');
+    Route::middleware(['permission:types.create'])->post('types', [\App\Http\Controllers\TypeController::class, 'store'])->name('types.store');
+    Route::middleware(['permission:types.edit'])->put('types/{type}', [\App\Http\Controllers\TypeController::class, 'update'])->name('types.update');
+    Route::middleware(['permission:types.delete'])->delete('types/{type}', [\App\Http\Controllers\TypeController::class, 'destroy'])->name('types.destroy');
+
+    // OEMS
+    Route::middleware(['permission:oems.view'])->get('oems', [\App\Http\Controllers\OemController::class, 'index'])->name('oems.index');
+    Route::middleware(['permission:oems.create'])->post('oems', [\App\Http\Controllers\OemController::class, 'store'])->name('oems.store');
+    Route::middleware(['permission:oems.edit'])->put('oems/{oem}', [\App\Http\Controllers\OemController::class, 'update'])->name('oems.update');
+    Route::middleware(['permission:oems.delete'])->delete('oems/{oem}', [\App\Http\Controllers\OemController::class, 'destroy'])->name('oems.destroy');
+});
+
+require __DIR__.'/settings.php';
