@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Property extends Model
@@ -74,6 +75,16 @@ class Property extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function issuances(): HasMany
+    {
+        return $this->hasMany(PropertyIssuance::class)->orderByDesc('issued_at');
+    }
+
+    public function currentIssuance(): ?PropertyIssuance
+    {
+        return $this->issuances()->whereNull('cancelled_at')->first();
     }
 
     /**

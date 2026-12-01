@@ -70,7 +70,16 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['permission:items.edit'])->post('items/{item}/restore', [\App\Http\Controllers\ItemController::class, 'restore'])->name('items.restore');
     Route::middleware(['permission:items.view'])->get('items/{item}', [\App\Http\Controllers\ItemController::class, 'show'])->name('items.show');
 
-    // CLASSIFICATIONS
+    // ISSUANCES (PAR/ICS)
+    Route::middleware(['permission:issuances.view'])->get('issuances', [\App\Http\Controllers\PropertyIssuanceController::class, 'index'])->name('issuances.index');
+    Route::middleware(['permission:issuances.view'])->get('issuances/property-options', [\App\Http\Controllers\PropertyIssuanceController::class, 'propertyOptions'])->name('issuances.property-options');
+    Route::middleware(['permission:issuances.view'])->get('issuances/{issuance}/print', [\App\Http\Controllers\PropertyIssuanceController::class, 'print'])->name('issuances.print');
+    Route::middleware(['permission:issuances.create'])->get('issuances/create', [\App\Http\Controllers\PropertyIssuanceController::class, 'create'])->name('issuances.create');
+    Route::middleware(['permission:issuances.create'])->post('issuances', [\App\Http\Controllers\PropertyIssuanceController::class, 'store'])->name('issuances.store');
+    Route::middleware(['permission:issuances.edit'])->get('issuances/{issuance}/edit', [\App\Http\Controllers\PropertyIssuanceController::class, 'edit'])->name('issuances.edit');
+    Route::middleware(['permission:issuances.edit'])->put('issuances/{issuance}', [\App\Http\Controllers\PropertyIssuanceController::class, 'update'])->name('issuances.update');
+    Route::middleware(['permission:issuances.delete'])->delete('issuances/{issuance}', [\App\Http\Controllers\PropertyIssuanceController::class, 'destroy'])->name('issuances.destroy');
+    Route::middleware(['permission:issuances.delete'])->post('issuances/{issuance}/cancel', [\App\Http\Controllers\PropertyIssuanceController::class, 'cancel'])->name('issuances.cancel');
     Route::middleware(['permission:classifications.view'])->get('classifications', [\App\Http\Controllers\ClassificationController::class, 'index'])->name('classifications.index');
     Route::middleware(['permission:classifications.create'])->post('classifications', [\App\Http\Controllers\ClassificationController::class, 'store'])->name('classifications.store');
     Route::middleware(['permission:classifications.edit'])->put('classifications/{classification}', [\App\Http\Controllers\ClassificationController::class, 'update'])->name('classifications.update');

@@ -4,6 +4,7 @@ import {
     Boxes,
     Briefcase,
     Building2,
+    ClipboardCheck,
     ClipboardList,
     FolderGit2,
     LayoutGrid,
@@ -29,6 +30,7 @@ import {
 import { index as brandsIndex } from '@/routes/brands';
 import { index as itemsIndex } from '@/routes/items';
 import { index as propertiesIndex } from '@/routes/properties';
+import { index as issuancesIndex } from '@/routes/issuances';
 import { index as categoriesIndex } from '@/routes/categories';
 import { index as classificationsIndex } from '@/routes/classifications';
 import { index as unitsIndex } from '@/routes/units';
@@ -58,6 +60,11 @@ const inventoryNavItems: NavItem[] = [
         title: 'Properties',
         href: propertiesIndex(),
         icon: ClipboardList,
+    },
+    {
+        title: 'Issuances (PAR/ICS)',
+        href: issuancesIndex(),
+        icon: ClipboardCheck,
     },
 ];
 

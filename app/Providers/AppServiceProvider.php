@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Contracts\Repositories\CategoryRepositoryInterface::class, \App\Repositories\CategoryRepository::class);
         $this->app->bind(\App\Contracts\Repositories\UnitRepositoryInterface::class, \App\Repositories\UnitRepository::class);
         $this->app->bind(\App\Contracts\Repositories\PropertyRepositoryInterface::class, \App\Repositories\PropertyRepository::class);
+        $this->app->bind(\App\Contracts\Repositories\PropertyIssuanceRepositoryInterface::class, \App\Repositories\PropertyIssuanceRepository::class);
     }
 
     /**
@@ -44,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Category::class, \App\Policies\CategoryPolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Unit::class, \App\Policies\UnitPolicy::class);
         \Illuminate\Support\Facades\Gate::policy(\App\Models\Property::class, \App\Policies\PropertyPolicy::class);
+        \Illuminate\Support\Facades\Gate::policy(\App\Models\PropertyIssuance::class, \App\Policies\PropertyIssuancePolicy::class);
 
         $this->configureDefaults();
     }

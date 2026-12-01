@@ -142,6 +142,13 @@ class RoleSeeder extends Seeder
             'properties.delete',
             'properties.manage',
 
+            // Issuances (PAR/ICS) permissions
+            'issuances.view',
+            'issuances.create',
+            'issuances.edit',
+            'issuances.delete',
+            'issuances.manage',
+
             // Classifications permissions
             'classifications.view',
             'classifications.create',
