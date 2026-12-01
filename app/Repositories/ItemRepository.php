@@ -15,7 +15,7 @@ class ItemRepository implements ItemRepositoryInterface
     public function getAllPaginated(?string $search = null, int $perPage = 50): LengthAwarePaginator
     {
         return $this->model->query()
-            ->with(['brand', 'model', 'category', 'classification', 'unit'])
+            ->with(['brand', 'model', 'category', 'classification', 'unit', 'bundleComponents:id,name'])
             ->when($search, function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%");
@@ -26,19 +26,43 @@ class ItemRepository implements ItemRepositoryInterface
 
     public function findById(int $id): ?Model
     {
-        return $this->model->with(['brand', 'model', 'category', 'classification', 'unit'])->find($id);
+        return $this->model->with(['brand', 'model', 'category', 'classification', 'unit', 'bundleComponents:id,name'])->find($id);
     }
 
     public function create(array $data): Model
     {
-        return $this->model->create($data);
+        $components = $data['bundle_components'] ?? [];
+        unset($data['bundle_components']);
+        $item = $this->model->create($data);
+        $this->syncBundleComponents($item, $components);
+        return $item;
     }
 
     public function update(int $id, array $data): Model
     {
+        $components = $data['bundle_components'] ?? [];
+        unset($data['bundle_components']);
         $m = $this->model->findOrFail($id);
         $m->update($data);
+        $this->syncBundleComponents($m, $components);
         return $m;
+    }
+
+    private function syncBundleComponents(Item $item, array $components): void
+    {
+        if (!$item->is_bundle) {
+            $item->bundleComponents()->detach();
+            return;
+        }
+        $sync = [];
+        foreach ($components as $c) {
+            $componentId = (int) ($c['component_item_id'] ?? 0);
+            $qty = max(1, (int) ($c['quantity'] ?? 1));
+            if ($componentId > 0 && $componentId !== $item->id) {
+                $sync[$componentId] = ['quantity' => $qty];
+            }
+        }
+        $item->bundleComponents()->sync($sync);
     }
 
     public function delete(int $id): bool
@@ -49,6 +73,6 @@ class ItemRepository implements ItemRepositoryInterface
 
     public function getAll(): Collection
     {
-        return $this->model->with(['brand', 'model', 'category', 'classification', 'unit'])->orderBy('name')->get();
+        return $this->model->with(['brand', 'model', 'category', 'classification', 'unit', 'bundleComponents:id,name'])->orderBy('name')->get();
     }
 }

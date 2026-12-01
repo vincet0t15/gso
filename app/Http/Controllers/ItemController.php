@@ -24,6 +24,7 @@ class ItemController extends Controller
             'categories' => Category::orderBy('name')->get(['id', 'name']),
             'classifications' => Classification::orderBy('name')->get(['id', 'name']),
             'units' => Unit::orderBy('name')->get(['id', 'name', 'abbreviation']),
+            'items' => Item::orderBy('name')->get(['id', 'name']),
         ];
     }
 
@@ -47,6 +48,7 @@ class ItemController extends Controller
     public function edit(Item $item)
     {
         $this->authorize('update', $item);
+        $item->load('bundleComponents:id,name');
         return Inertia::render('items/edit', array_merge([
             'item' => $item,
         ], $this->masterData()));
@@ -64,7 +66,11 @@ class ItemController extends Controller
             'unit_id' => 'nullable|exists:units,id',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
+            'is_bundle' => 'boolean',
             'is_active' => 'boolean',
+            'bundle_components' => 'nullable|array',
+            'bundle_components.*.component_item_id' => 'required_with:bundle_components|exists:items,id',
+            'bundle_components.*.quantity' => 'required_with:bundle_components|integer|min:1',
         ]);
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('items', 'public');
@@ -85,7 +91,11 @@ class ItemController extends Controller
             'unit_id' => 'nullable|exists:units,id',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
+            'is_bundle' => 'boolean',
             'is_active' => 'boolean',
+            'bundle_components' => 'nullable|array',
+            'bundle_components.*.component_item_id' => 'required_with:bundle_components|exists:items,id',
+            'bundle_components.*.quantity' => 'required_with:bundle_components|integer|min:1',
         ]);
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('items', 'public');

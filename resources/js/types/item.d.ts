@@ -1,3 +1,9 @@
+export interface BundleComponent {
+    id: number;
+    name: string;
+    pivot?: { quantity: number };
+}
+
 export interface Item {
     id: number;
     name: string;
@@ -8,6 +14,7 @@ export interface Item {
     unit_id?: number | null;
     description?: string | null;
     image?: string | null;
+    is_bundle: boolean;
     is_active: boolean;
     created_by: number;
     brand?: { id: number; name: string } | null;
@@ -15,7 +22,13 @@ export interface Item {
     category?: { id: number; name: string } | null;
     classification?: { id: number; name: string } | null;
     unit?: { id: number; name: string; abbreviation?: string } | null;
+    bundleComponents?: BundleComponent[];
     deleteRequest?: { id: number; status: string } | null;
 }
 
-export type ItemCreateRequest = Omit<Item, 'id' | 'created_by' | 'brand' | 'model' | 'category' | 'classification' | 'unit' | 'deleteRequest'>;
+export type ItemCreateRequest = Omit<
+    Item,
+    'id' | 'created_by' | 'brand' | 'model' | 'category' | 'classification' | 'unit' | 'bundleComponents' | 'deleteRequest'
+> & {
+    bundle_components?: { component_item_id: number; quantity: number }[];
+};

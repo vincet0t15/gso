@@ -2,13 +2,15 @@ import type { PaginatedDataResponse } from '@/types/pagination';
 import { Link } from '@inertiajs/react';
 
 export default function Pagination({ data }: { data: PaginatedDataResponse<any> }) {
+    const links = data?.links ?? [];
+
     return (
         <div className="mt-4 flex items-center justify-between gap-2">
             <p>
-                Showing <strong>{data.from}</strong> to <strong>{data.to}</strong> from Total <strong>{data.total}</strong>
+                Showing <strong>{data?.from ?? 0}</strong> to <strong>{data?.to ?? 0}</strong> from Total <strong>{data?.total ?? 0}</strong>
             </p>
             <div className="flex gap-1">
-                {data.links.map((link, index) => (
+                {links.map((link, index) => (
                     <Link
                         key={index}
                         href={link.url ?? '#'}

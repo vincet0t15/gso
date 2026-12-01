@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Item extends Model
@@ -13,11 +14,12 @@ class Item extends Model
 
     protected $fillable = [
         'name', 'brand_id', 'model_id', 'category_id', 'classification_id',
-        'unit_id', 'description', 'image', 'is_active', 'created_by',
+        'unit_id', 'description', 'image', 'is_bundle', 'is_active', 'created_by',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_bundle' => 'boolean',
     ];
 
     public function brand(): BelongsTo { return $this->belongsTo(Brand::class); }
@@ -29,6 +31,20 @@ class Item extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function bundleComponents(): BelongsToMany
+    {
+        return $this->belongsToMany(Item::class, 'item_bundle_components', 'bundle_item_id', 'component_item_id')
+            ->withPivot('quantity')
+            ->withTimestamps();
+    }
+
+    public function bundles(): BelongsToMany
+    {
+        return $this->belongsToMany(Item::class, 'item_bundle_components', 'component_item_id', 'bundle_item_id')
+            ->withPivot('quantity')
+            ->withTimestamps();
     }
 
     protected static function booted(): void

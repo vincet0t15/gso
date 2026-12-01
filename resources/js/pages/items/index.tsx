@@ -107,10 +107,17 @@ export default function ItemsIndex({ items, filters, brands, models, categories,
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {items.data.length > 0 ? (
+                            {(items?.data?.length ?? 0) > 0 ? (
                                 items.data.map((item) => (
                                     <TableRow key={item.id} className="hover:bg-muted/30 text-sm">
-                                        <TableCell className="text-sm">{item.name}</TableCell>
+                                        <TableCell className="text-sm">
+                                            <div className="font-medium">{item.name}</div>
+                                            {item.is_bundle && (
+                                                <div className="text-xs text-muted-foreground">
+                                                    Bundle: {item.bundleComponents?.length ?? 0} component(s)
+                                                </div>
+                                            )}
+                                        </TableCell>
                                         <TableCell className="text-sm">{item.brand?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
                                         <TableCell className="text-sm">{item.model?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
                                         <TableCell className="text-sm">{item.category?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
