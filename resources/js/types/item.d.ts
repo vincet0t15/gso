@@ -22,13 +22,13 @@ export interface Item {
     category?: { id: number; name: string } | null;
     classification?: { id: number; name: string } | null;
     unit?: { id: number; name: string; abbreviation?: string } | null;
-    bundleComponents?: BundleComponent[];
+    bundle_components?: BundleComponent[];
     deleteRequest?: { id: number; status: string } | null;
 }
 
 export type ItemCreateRequest = Omit<
     Item,
-    'id' | 'created_by' | 'brand' | 'model' | 'category' | 'classification' | 'unit' | 'bundleComponents' | 'deleteRequest'
+    'id' | 'created_by' | 'brand' | 'model' | 'category' | 'classification' | 'unit' | 'bundle_components' | 'deleteRequest'
 > & {
     bundle_components?: { component_item_id: number; quantity: number }[];
 };

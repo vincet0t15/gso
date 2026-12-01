@@ -47,6 +47,7 @@ Route::middleware(['auth'])->group(function () {
 
     // ITEMS
     Route::middleware(['permission:items.view'])->get('items', [\App\Http\Controllers\ItemController::class, 'index'])->name('items.index');
+    Route::middleware(['permission:items.view'])->get('items/component-options', [\App\Http\Controllers\ItemController::class, 'componentOptions'])->name('items.component-options');
     Route::middleware(['permission:items.create'])->get('items/create', [\App\Http\Controllers\ItemController::class, 'create'])->name('items.create');
     Route::middleware(['permission:items.create'])->post('items', [\App\Http\Controllers\ItemController::class, 'store'])->name('items.store');
     Route::middleware(['permission:items.edit'])->get('items/{item}/edit', [\App\Http\Controllers\ItemController::class, 'edit'])->name('items.edit');

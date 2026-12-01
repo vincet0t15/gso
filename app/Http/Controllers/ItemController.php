@@ -24,7 +24,6 @@ class ItemController extends Controller
             'categories' => Category::orderBy('name')->get(['id', 'name']),
             'classifications' => Classification::orderBy('name')->get(['id', 'name']),
             'units' => Unit::orderBy('name')->get(['id', 'name', 'abbreviation']),
-            'itemOptions' => Item::where('is_bundle', false)->orderBy('name')->get(['id', 'name']),
         ];
     }
 
@@ -76,7 +75,7 @@ class ItemController extends Controller
             $validated['image'] = $request->file('image')->store('items', 'public');
         }
         $this->repo->create($validated);
-        return redirect('/items')->with('success', 'Item created successfully.');
+        return redirect()->back()->with('success', 'Item created successfully.');
     }
 
     public function update(Request $request, Item $item)
@@ -101,7 +100,7 @@ class ItemController extends Controller
             $validated['image'] = $request->file('image')->store('items', 'public');
         }
         $this->repo->update($item->id, $validated);
-        return redirect('/items')->with('success', 'Item updated successfully.');
+        return redirect()->back()->with('success', 'Item updated successfully.');
     }
 
     public function destroy(Item $item)
@@ -109,5 +108,24 @@ class ItemController extends Controller
         $this->authorize('delete', $item);
         $this->repo->delete($item->id);
         return redirect()->back()->with('success', 'Item deleted successfully.');
+    }
+
+    public function componentOptions(Request $request)
+    {
+        $this->authorize('viewAny', Item::class);
+        $search = $request->input('search');
+        $exclude = collect(explode(',', (string) $request->input('exclude', '')))
+            ->filter()->map(fn ($v) => (int) $v)->all();
+
+        $items = Item::query()
+            ->where('is_bundle', false)
+            ->when($exclude, fn ($q) => $q->whereNotIn('id', $exclude))
+            ->when($search, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString()
+            ->through(fn ($i) => ['id' => $i->id, 'name' => $i->name]);
+
+        return response()->json($items);
     }
 }

@@ -11,6 +11,7 @@ import type { ItemCreateRequest } from '@/types/item';
 import { toast } from 'sonner';
 import { PlusIcon, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { AddBundleComponentsDialog } from './add-bundle-components-dialog';
 
 interface Props {
     brands: { id: number; name: string }[];
@@ -18,12 +19,9 @@ interface Props {
     categories: { id: number; name: string }[];
     classifications: { id: number; name: string }[];
     units: { id: number; name: string; abbreviation?: string }[];
-    itemOptions: { id: number; name: string }[];
 }
 
-type BundleComponentForm = { component_item_id: number | null; quantity: number };
-
-export default function CreateItem({ brands, models, categories, classifications, units, itemOptions }: Props) {
+export default function CreateItem({ brands, models, categories, classifications, units }: Props) {
     const { data, setData, post, processing, errors } = useForm<ItemCreateRequest & { image: File | null }>({
         name: '',
         brand_id: null,
@@ -44,19 +42,12 @@ export default function CreateItem({ brands, models, categories, classifications
     const [classificationValue, setClassificationValue] = useState<string | null>(null);
     const [unitValue, setUnitValue] = useState<string | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
+    const [openComponentDialog, setOpenComponentDialog] = useState(false);
+    const [componentNames, setComponentNames] = useState<Record<number, string>>({});
 
     const toItems = (arr: { id: number; name: string; abbreviation?: string }[]) =>
         arr.map((x) => ({ value: String(x.id), label: x.abbreviation ? `${x.name} (${x.abbreviation})` : x.name }));
 
-    const selectedComponentIds = new Set((data.bundle_components ?? []).map((c) => c.component_item_id).filter(Boolean));
-    const componentOptionsFor = (idx: number) =>
-        itemOptions
-            .filter((i) => !selectedComponentIds.has(i.id) || (data.bundle_components?.[idx]?.component_item_id ?? 0) === i.id)
-            .map((i) => ({ value: String(i.id), label: i.name }));
-
-    const addComponent = () => {
-        setData('bundle_components', [...(data.bundle_components ?? []), { component_item_id: 0, quantity: 1 }]);
-    };
     const removeComponent = (idx: number) => {
         setData('bundle_components', (data.bundle_components ?? []).filter((_, i) => i !== idx));
     };
@@ -64,6 +55,16 @@ export default function CreateItem({ brands, models, categories, classifications
         const next = [...(data.bundle_components ?? [])];
         next[idx] = { ...next[idx], ...patch };
         setData('bundle_components', next);
+    };
+    const addSelectedComponents = (items: { id: number; name: string }[]) => {
+        const existing = new Set((data.bundle_components ?? []).map((c) => c.component_item_id));
+        const toAdd = items.filter((i) => !existing.has(i.id)).map((i) => ({ component_item_id: i.id, quantity: 1 }));
+        if (toAdd.length) setData('bundle_components', [...(data.bundle_components ?? []), ...toAdd]);
+        setComponentNames((prev) => {
+            const next = { ...prev };
+            items.forEach((i) => (next[i.id] = i.name));
+            return next;
+        });
     };
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,49 +145,57 @@ export default function CreateItem({ brands, models, categories, classifications
 
                     {data.is_bundle && (
                         <div className="md:col-span-2 space-y-3 rounded-lg border p-4">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between gap-2">
                                 <div>
                                     <p className="font-medium">Bundle Components</p>
-                                    <p className="text-sm text-muted-foreground">Select component items and quantity. Components can be registered individually during receiving/registration.</p>
+                                    <p className="text-sm text-muted-foreground">Select catalog component items. Components are registered individually during receiving/registration.</p>
                                 </div>
-                                <Button type="button" variant="outline" size="sm" onClick={addComponent}>
-                                    <PlusIcon className="h-4 w-4" /> Add Component
+                                <Button type="button" variant="outline" size="sm" onClick={() => setOpenComponentDialog(true)}>
+                                    <PlusIcon className="h-4 w-4" /> Add Components
                                 </Button>
                             </div>
 
                             {(data.bundle_components ?? []).length === 0 && (
                                 <p className="text-sm text-muted-foreground">No components added yet. Add at least 1 component for a bundle.</p>
                             )}
-                            {errors.bundle_components && <p className="text-sm text-orange-600">{errors.bundle_components}</p>}
+                            {Object.entries(errors)
+                                .filter(([k]) => k.startsWith('bundle_components'))
+                                .map(([k, v]) => (
+                                    <p key={k} className="text-sm text-orange-600">{String(v)}</p>
+                                ))}
 
-                            {(data.bundle_components ?? []).map((comp, idx) => (
-                                <div key={idx} className="grid gap-2 md:grid-cols-12 items-end">
-                                    <div className="md:col-span-8 grid gap-2">
-                                        <Label>Component Item</Label>
-                                        <CustomComboBox
-                                            items={componentOptionsFor(idx)}
-                                            placeholder="Select component item"
-                                            value={comp.component_item_id ? String(comp.component_item_id) : null}
-                                            onSelect={(v) => updateComponent(idx, { component_item_id: v ? Number(v) : 0 })}
-                                            showClear
-                                        />
-                                    </div>
-                                    <div className="md:col-span-3 grid gap-2">
-                                        <Label>Quantity</Label>
-                                        <Input
-                                            type="number"
-                                            min={1}
-                                            value={comp.quantity}
-                                            onChange={(e) => updateComponent(idx, { quantity: Math.max(1, Number(e.target.value) || 1) })}
-                                        />
-                                    </div>
-                                    <div className="md:col-span-1">
-                                        <Button type="button" variant="ghost" size="icon" className="text-red-600" onClick={() => removeComponent(idx)}>
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </div>
+                            {(data.bundle_components ?? []).length > 0 && (
+                                <div className="space-y-2">
+                                    {(data.bundle_components ?? []).map((comp, idx) => {
+                                        const compName = componentNames[comp.component_item_id] ?? `Item #${comp.component_item_id}`;
+                                        return (
+                                            <div key={`${comp.component_item_id}-${idx}`} className="grid gap-2 md:grid-cols-12 items-center rounded-md border p-2">
+                                                <div className="md:col-span-8 text-sm font-medium">{compName}</div>
+                                                <div className="md:col-span-3">
+                                                    <Input
+                                                        type="number"
+                                                        min={1}
+                                                        value={comp.quantity}
+                                                        onChange={(e) => updateComponent(idx, { quantity: Math.max(1, Number(e.target.value) || 1) })}
+                                                    />
+                                                </div>
+                                                <div className="md:col-span-1 flex justify-end">
+                                                    <Button type="button" variant="ghost" size="icon" className="text-red-600" onClick={() => removeComponent(idx)}>
+                                                        <Trash2 className="h-4 w-4" />
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
-                            ))}
+                            )}
+
+                            <AddBundleComponentsDialog
+                                open={openComponentDialog}
+                                onOpenChange={setOpenComponentDialog}
+                                excludeIds={(data.bundle_components ?? []).map((c) => c.component_item_id).filter(Boolean)}
+                                onAdd={addSelectedComponents}
+                            />
                         </div>
                     )}
 

@@ -114,7 +114,7 @@ export default function ItemsIndex({ items, filters, brands, models, categories,
                                             <div className="font-medium">{item.name}</div>
                                             {item.is_bundle && (
                                                 <div className="text-xs text-muted-foreground">
-                                                    Bundle: {item.bundleComponents?.length ?? 0} component(s)
+                                                    Bundle: {item.bundle_components?.length ?? 0} component(s)
                                                 </div>
                                             )}
                                         </TableCell>
