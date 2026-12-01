@@ -100,7 +100,7 @@ export default function PropertiesIndex({ properties, filters, classifications, 
                             </Label>
                             <Input
                                 id="search"
-                                placeholder="Search property/serial/office..."
+                                placeholder="Search property/serial..."
                                 className="w-full pl-8"
                                 value={data.search}
                                 onChange={(e) => setData('search', e.target.value)}

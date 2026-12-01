@@ -10,7 +10,7 @@ import type { Property, PropertyFormRequest, PropertyItemSummary, PropertyOption
 import { index } from '@/routes/properties';
 import { ItemPickerDialog } from './item-picker-dialog';
 
-type FormData = Omit<PropertyFormRequest, 'office_id' | 'accountable_officer'>;
+type FormData = PropertyFormRequest;
 
 interface Props {
     property?: Property;

@@ -18,7 +18,7 @@ export default function CreateProperty({ suggestedNumber, classifications, statu
             <div className="flex h-full w-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <div>
                     <h1 className="text-2xl font-bold">Register Property</h1>
-                    <p className="text-sm text-muted-foreground">Register a received item as accountable LGU property with a property number.</p>
+                    <p className="text-sm text-muted-foreground">Register a received item with a property number.</p>
                 </div>
                 <PropertyForm
                     suggestedNumber={suggestedNumber}
