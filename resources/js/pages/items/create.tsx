@@ -29,7 +29,6 @@ export default function CreateItem({ brands, models, categories, classifications
         unit_id: null,
         description: '',
         image: null,
-        tracking_method: 'individual',
         is_active: true,
     });
 
@@ -38,7 +37,6 @@ export default function CreateItem({ brands, models, categories, classifications
     const [categoryValue, setCategoryValue] = useState<string | null>(null);
     const [classificationValue, setClassificationValue] = useState<string | null>(null);
     const [unitValue, setUnitValue] = useState<string | null>(null);
-    const [trackingValue, setTrackingValue] = useState<string | null>('individual');
     const [preview, setPreview] = useState<string | null>(null);
 
     const toItems = (arr: { id: number; name: string; abbreviation?: string }[]) =>
@@ -65,9 +63,9 @@ export default function CreateItem({ brands, models, categories, classifications
     return (
         <>
             <Head title="Create Item" />
-            <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 max-w-3xl">
+            <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 w-full">
                 <h1 className="text-2xl font-bold">Create Item</h1>
-                <form onSubmit={submit} className="space-y-4">
+                <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
                     <div className="grid gap-2">
                         <Label htmlFor="name">Name</Label>
                         <Input id="name" placeholder="e.g. Epson L5290 Printer" value={data.name} onChange={(e) => setData('name', e.target.value)} />
@@ -94,26 +92,23 @@ export default function CreateItem({ brands, models, categories, classifications
                         <Label>Unit of Measurement</Label>
                         <CustomComboBox items={toItems(units)} placeholder="Select unit" value={unitValue} onSelect={(v) => { setUnitValue(v); setData('unit_id', v ? Number(v) : null); }} showClear />
                     </div>
-                    <div className="grid gap-2">
-                        <Label>Tracking Method</Label>
-                        <CustomComboBox items={[{ value: 'individual', label: 'Individual' }, { value: 'stock', label: 'Stock' }]} placeholder="Select tracking method" value={trackingValue} onSelect={(v) => { setTrackingValue(v); setData('tracking_method', (v as 'individual' | 'stock') || 'individual'); }} />
-                    </div>
-                    <div className="grid gap-2">
+
+                    <div className="grid gap-2 md:col-span-2">
                         <Label htmlFor="description">Description</Label>
                         <Textarea id="description" placeholder="Enter description (optional)" value={data.description ?? ''} onChange={(e) => setData('description', e.target.value)} />
                     </div>
-                    <div className="grid gap-2">
+                    <div className="grid gap-2 md:col-span-2">
                         <Label htmlFor="image">Image</Label>
                         <Input id="image" type="file" accept="image/*" onChange={handleImageChange} />
                         {preview && (
                             <img src={preview} alt="Preview" className="mt-2 h-40 w-40 rounded border object-cover" />
                         )}
                     </div>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 md:col-span-2">
                         <Checkbox id="is_active" checked={data.is_active} onCheckedChange={(c) => setData('is_active', !!c)} />
                         <Label htmlFor="is_active">Active</Label>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 md:col-span-2">
                         <Button type="submit" disabled={processing}>Save</Button>
                         <Link href={index()} className="inline-flex items-center rounded-md border px-4 py-2 text-sm">Cancel</Link>
                     </div>

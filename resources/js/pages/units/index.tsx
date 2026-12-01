@@ -22,7 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '/settings/profile',
     },
     {
-        title: 'units',
+        title: 'Units',
         href: '/units',
     },
 ];
@@ -64,7 +64,7 @@ export default function Dashboard({ units, filters }: IndexProps) {
     };
     return (
         <>
-            <Head title="units" />
+            <Head title="Units" />
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <Heading title="Unit Management" description="Overview and maintenance of all Unit entries." />
                 <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

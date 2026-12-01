@@ -13,7 +13,7 @@ class Item extends Model
 
     protected $fillable = [
         'name', 'brand_id', 'model_id', 'category_id', 'classification_id',
-        'unit_id', 'description', 'image', 'tracking_method', 'is_active', 'created_by',
+        'unit_id', 'description', 'image', 'is_active', 'created_by',
     ];
 
     protected $casts = [

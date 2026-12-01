@@ -102,7 +102,6 @@ export default function ItemsIndex({ items, filters, brands, models, categories,
                                 <TableHead className="text-primary font-bold">Category</TableHead>
                                 <TableHead className="text-primary font-bold">Classification</TableHead>
                                 <TableHead className="text-primary font-bold">Unit</TableHead>
-                                <TableHead className="text-primary font-bold">Tracking</TableHead>
                                 <TableHead className="text-primary font-bold">Active</TableHead>
                                 <TableHead className="text-primary text-right font-bold">Action</TableHead>
                             </TableRow>
@@ -117,7 +116,6 @@ export default function ItemsIndex({ items, filters, brands, models, categories,
                                         <TableCell className="text-sm">{item.category?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
                                         <TableCell className="text-sm">{item.classification?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
                                         <TableCell className="text-sm">{item.unit?.abbreviation ?? item.unit?.name ?? <span className="text-muted-foreground">—</span>}</TableCell>
-                                        <TableCell className="text-sm capitalize">{item.tracking_method}</TableCell>
                                         <TableCell className="text-sm">{item.is_active ? <Badge>Yes</Badge> : <Badge variant="secondary">No</Badge>}</TableCell>
                                         <TableCell className="flex items-center justify-end gap-2 text-sm">
                                             <Link href={edit(item.id)}>

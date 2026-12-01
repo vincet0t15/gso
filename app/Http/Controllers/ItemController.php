@@ -64,7 +64,6 @@ class ItemController extends Controller
             'unit_id' => 'nullable|exists:units,id',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
-            'tracking_method' => 'required|in:individual,stock',
             'is_active' => 'boolean',
         ]);
         if ($request->hasFile('image')) {
@@ -86,7 +85,6 @@ class ItemController extends Controller
             'unit_id' => 'nullable|exists:units,id',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
-            'tracking_method' => 'required|in:individual,stock',
             'is_active' => 'boolean',
         ]);
         if ($request->hasFile('image')) {

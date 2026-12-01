@@ -8,7 +8,6 @@ export interface Item {
     unit_id?: number | null;
     description?: string | null;
     image?: string | null;
-    tracking_method: 'individual' | 'stock';
     is_active: boolean;
     created_by: number;
     brand?: { id: number; name: string } | null;

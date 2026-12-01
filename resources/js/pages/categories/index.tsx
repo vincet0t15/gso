@@ -22,16 +22,16 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '/settings/profile',
     },
     {
-        title: 'categorys',
-        href: '/categorys',
+        title: 'Categories',
+        href: '/categories',
     },
 ];
 
 interface IndexProps {
-    categorys: PaginatedDataResponse<Category>;
+    categories: PaginatedDataResponse<Category>;
     filters: FilterProps;
 }
-export default function Dashboard({ categorys, filters }: IndexProps) {
+export default function Dashboard({ categories, filters }: IndexProps) {
     const { data, setData } = useForm({
         search: filters.search || '',
     });
@@ -64,7 +64,7 @@ export default function Dashboard({ categorys, filters }: IndexProps) {
     };
     return (
         <>
-            <Head title="categorys" />
+            <Head title="Categories" />
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <Heading title="Category Management" description="Overview and maintenance of all Category entries." />
                 <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -80,7 +80,7 @@ export default function Dashboard({ categorys, filters }: IndexProps) {
                             </Label>
                             <Input
                                 id="search"
-                                placeholder="Search the categorys..."
+                                placeholder="Search the categories..."
                                 className="w-full pl-8"
                                 value={data.search}
                                 onChange={(e) => setData({ search: e.target.value })}
@@ -102,8 +102,8 @@ export default function Dashboard({ categorys, filters }: IndexProps) {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {categorys.data.length > 0 ? (
-                                categorys.data.map((Category) => (
+                            {categories.data.length > 0 ? (
+                                categories.data.map((Category) => (
                                     <TableRow key={Category.id} className="hover:bg-muted/30 text-sm">
                                         <TableCell className="text-sm">{Category.name}</TableCell>
                                         <TableCell className="text-sm">{Category.description ?? <span className="text-muted-foreground">—</span>}</TableCell>
@@ -141,7 +141,7 @@ export default function Dashboard({ categorys, filters }: IndexProps) {
                     </Table>
                 </div>
                 <div>
-                    <Pagination data={categorys} />
+                    <Pagination data={categories} />
                 </div>
                 {openCreateDialog && <CreateCategoryDialog isOpen={openCreateDialog} onClose={() => setOpenCreateDialog(false)} />}
 

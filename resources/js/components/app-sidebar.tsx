@@ -1,5 +1,17 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, Building2, FolderGit2, LayoutGrid, Settings, Tag, Wrench } from 'lucide-react';
+import {
+    BookOpen,
+    Boxes,
+    Briefcase,
+    Building2,
+    FolderGit2,
+    LayoutGrid,
+    Package,
+    Ruler,
+    Shapes,
+    Tag,
+    Wrench,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -32,11 +44,17 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+];
+
+const inventoryNavItems: NavItem[] = [
     {
         title: 'Item Catalog',
         href: itemsIndex(),
-        icon: Tag,
+        icon: Package,
     },
+];
+
+const masterDataNavItems: NavItem[] = [
     {
         title: 'Offices',
         href: officesIndex(),
@@ -45,12 +63,7 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Positions',
         href: positionsIndex(),
-        icon: Wrench,
-    },
-    {
-        title: 'Models',
-        href: modelsIndex(),
-        icon: Settings,
+        icon: Briefcase,
     },
     {
         title: 'Brands',
@@ -58,19 +71,24 @@ const mainNavItems: NavItem[] = [
         icon: Tag,
     },
     {
+        title: 'Models',
+        href: modelsIndex(),
+        icon: Boxes,
+    },
+    {
         title: 'Classifications',
         href: classificationsIndex(),
-        icon: Tag,
+        icon: Shapes,
     },
     {
         title: 'Categories',
         href: categoriesIndex(),
-        icon: Tag,
+        icon: FolderGit2,
     },
     {
         title: 'Units',
         href: unitsIndex(),
-        icon: Tag,
+        icon: Ruler,
     },
     {
         title: 'Types',
@@ -113,7 +131,9 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain items={mainNavItems} label="Platform" />
+                <NavMain items={inventoryNavItems} label="Inventory" />
+                <NavMain items={masterDataNavItems} label="Master Data" />
             </SidebarContent>
 
             <SidebarFooter>

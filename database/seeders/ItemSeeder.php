@@ -29,7 +29,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('PPE'),
                 'unit_id' => $unit('Unit'),
                 'description' => 'Ink tank printer for office use',
-                'tracking_method' => 'individual',
                 'is_active' => true,
             ],
             [
@@ -40,7 +39,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('PPE'),
                 'unit_id' => $unit('Unit'),
                 'description' => 'Standard desktop computer',
-                'tracking_method' => 'individual',
                 'is_active' => true,
             ],
             [
@@ -51,7 +49,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('PPE'),
                 'unit_id' => $unit('Unit'),
                 'description' => '15-inch laptop',
-                'tracking_method' => 'individual',
                 'is_active' => true,
             ],
             [
@@ -62,7 +59,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('PPE'),
                 'unit_id' => $unit('Unit'),
                 'description' => 'Ergonomic office chair',
-                'tracking_method' => 'individual',
                 'is_active' => true,
             ],
             [
@@ -73,7 +69,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('Consumable'),
                 'unit_id' => $unit('Ream'),
                 'description' => 'A4 size bond paper',
-                'tracking_method' => 'stock',
                 'is_active' => true,
             ],
             [
@@ -84,7 +79,6 @@ class ItemSeeder extends Seeder
                 'classification_id' => $cls('Consumable'),
                 'unit_id' => $unit('Piece'),
                 'description' => 'Black ballpen',
-                'tracking_method' => 'stock',
                 'is_active' => true,
             ],
         ];
