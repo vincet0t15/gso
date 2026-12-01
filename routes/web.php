@@ -56,12 +56,19 @@ Route::middleware(['auth'])->group(function () {
 
     // ITEMS
     Route::middleware(['permission:items.view'])->get('items', [\App\Http\Controllers\ItemController::class, 'index'])->name('items.index');
+    Route::middleware(['permission:items.view'])->get('items/check-name', [\App\Http\Controllers\ItemController::class, 'checkName'])->name('items.check-name');
     Route::middleware(['permission:items.view'])->get('items/component-options', [\App\Http\Controllers\ItemController::class, 'componentOptions'])->name('items.component-options');
     Route::middleware(['permission:items.create'])->get('items/create', [\App\Http\Controllers\ItemController::class, 'create'])->name('items.create');
+    Route::middleware(['permission:items.create'])->get('items/import', [\App\Http\Controllers\ItemController::class, 'importPage'])->name('items.import-page');
+    Route::middleware(['permission:items.create'])->post('items/import', [\App\Http\Controllers\ItemController::class, 'import'])->name('items.import');
     Route::middleware(['permission:items.create'])->post('items', [\App\Http\Controllers\ItemController::class, 'store'])->name('items.store');
     Route::middleware(['permission:items.edit'])->get('items/{item}/edit', [\App\Http\Controllers\ItemController::class, 'edit'])->name('items.edit');
     Route::middleware(['permission:items.edit'])->put('items/{item}', [\App\Http\Controllers\ItemController::class, 'update'])->name('items.update');
     Route::middleware(['permission:items.delete'])->delete('items/{item}', [\App\Http\Controllers\ItemController::class, 'destroy'])->name('items.destroy');
+    Route::middleware(['permission:items.edit'])->delete('items/{item}/images/{image}', [\App\Http\Controllers\ItemController::class, 'destroyImage'])->name('items.images.destroy');
+    Route::middleware(['permission:items.edit'])->delete('items/{item}/attachments/{attachment}', [\App\Http\Controllers\ItemController::class, 'destroyAttachment'])->name('items.attachments.destroy');
+    Route::middleware(['permission:items.edit'])->post('items/{item}/restore', [\App\Http\Controllers\ItemController::class, 'restore'])->name('items.restore');
+    Route::middleware(['permission:items.view'])->get('items/{item}', [\App\Http\Controllers\ItemController::class, 'show'])->name('items.show');
 
     // CLASSIFICATIONS
     Route::middleware(['permission:classifications.view'])->get('classifications', [\App\Http\Controllers\ClassificationController::class, 'index'])->name('classifications.index');

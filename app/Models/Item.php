@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Item extends Model
@@ -38,6 +39,16 @@ class Item extends Model
         return $this->belongsToMany(Item::class, 'item_bundle_components', 'bundle_item_id', 'component_item_id')
             ->withPivot('quantity')
             ->withTimestamps();
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ItemImage::class)->orderBy('sort_order');
+    }
+
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(ItemAttachment::class);
     }
 
     public function bundles(): BelongsToMany

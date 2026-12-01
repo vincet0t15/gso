@@ -10,8 +10,9 @@ import { index, store } from '@/routes/items';
 import type { ItemCreateRequest } from '@/types/item';
 import { toast } from 'sonner';
 import { PlusIcon, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AddBundleComponentsDialog } from './add-bundle-components-dialog';
+import { checkName } from '@/routes/items';
 
 interface Props {
     brands: { id: number; name: string }[];
@@ -22,7 +23,7 @@ interface Props {
 }
 
 export default function CreateItem({ brands, models, categories, classifications, units }: Props) {
-    const { data, setData, post, processing, errors } = useForm<ItemCreateRequest & { image: File | null }>({
+    const { data, setData, post, processing, errors } = useForm<Omit<ItemCreateRequest, 'images' | 'attachments'> & { image: File | null; images: File[]; attachments: File[] }>({
         name: '',
         brand_id: null,
         model_id: null,
@@ -31,6 +32,8 @@ export default function CreateItem({ brands, models, categories, classifications
         unit_id: null,
         description: '',
         image: null,
+        images: [],
+        attachments: [],
         is_bundle: false,
         is_active: true,
         bundle_components: [],
@@ -44,6 +47,28 @@ export default function CreateItem({ brands, models, categories, classifications
     const [preview, setPreview] = useState<string | null>(null);
     const [openComponentDialog, setOpenComponentDialog] = useState(false);
     const [componentNames, setComponentNames] = useState<Record<number, string>>({});
+    const [nameExists, setNameExists] = useState(false);
+
+    useEffect(() => {
+        if (!data.name || data.name.trim().length < 2) {
+            setNameExists(false);
+            return;
+        }
+        const controller = new AbortController();
+        const t = setTimeout(() => {
+            fetch(checkName.url({ query: { name: data.name } }), {
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                signal: controller.signal,
+            })
+                .then((r) => r.json())
+                .then((d) => setNameExists(!!d.exists))
+                .catch(() => setNameExists(false));
+        }, 300);
+        return () => {
+            clearTimeout(t);
+            controller.abort();
+        };
+    }, [data.name]);
 
     const toItems = (arr: { id: number; name: string; abbreviation?: string }[]) =>
         arr.map((x) => ({ value: String(x.id), label: x.abbreviation ? `${x.name} (${x.abbreviation})` : x.name }));
@@ -95,6 +120,9 @@ export default function CreateItem({ brands, models, categories, classifications
                         <Label htmlFor="name">Name</Label>
                         <Input id="name" placeholder="e.g. Epson L5290 Printer" value={data.name} onChange={(e) => setData('name', e.target.value)} />
                         <span className="text-orange-600">{errors.name}</span>
+                        {nameExists && !errors.name && (
+                            <span className="text-orange-600">May kapareho na item na may ganitong pangalan.</span>
+                        )}
                     </div>
 
                     <div className="grid gap-2">
@@ -128,6 +156,27 @@ export default function CreateItem({ brands, models, categories, classifications
                         {preview && (
                             <img src={preview} alt="Preview" className="mt-2 h-40 w-40 rounded border object-cover" />
                         )}
+                    </div>
+
+                    <div className="grid gap-2 md:col-span-2">
+                        <Label htmlFor="images">Additional Images (max 10)</Label>
+                        <Input
+                            id="images"
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={(e) => setData('images', Array.from(e.target.files ?? []))}
+                        />
+                    </div>
+
+                    <div className="grid gap-2 md:col-span-2">
+                        <Label htmlFor="attachments">Attachments (manuals/specs, max 10MB each)</Label>
+                        <Input
+                            id="attachments"
+                            type="file"
+                            multiple
+                            onChange={(e) => setData('attachments', Array.from(e.target.files ?? []))}
+                        />
                     </div>
 
                     <div className="flex items-center space-x-2 md:col-span-2">

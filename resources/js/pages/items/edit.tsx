@@ -4,14 +4,15 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CustomComboBox } from '@/components/CustomComboBox';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import { dashboard } from '@/routes';
 import { index, update } from '@/routes/items';
 import type { Item, ItemCreateRequest } from '@/types/item';
 import { toast } from 'sonner';
 import { PlusIcon, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AddBundleComponentsDialog } from './add-bundle-components-dialog';
+import { checkName } from '@/routes/items';
 
 interface Props {
     item: Item;
@@ -23,7 +24,7 @@ interface Props {
 }
 
 export default function EditItem({ item, brands, models, categories, classifications, units }: Props) {
-    const { data, setData, post, processing, errors } = useForm<ItemCreateRequest & { image: File | null; _method: string }>({
+    const { data, setData, post, processing, errors } = useForm<Omit<ItemCreateRequest, 'images' | 'attachments'> & { image: File | null; _method: string; images: File[]; attachments: File[] }>({
         name: item.name,
         brand_id: item.brand_id ?? null,
         model_id: item.model_id ?? null,
@@ -32,6 +33,8 @@ export default function EditItem({ item, brands, models, categories, classificat
         unit_id: item.unit_id ?? null,
         description: item.description ?? '',
         image: null,
+        images: [],
+        attachments: [],
         is_bundle: item.is_bundle ?? false,
         is_active: item.is_active,
         bundle_components: (item.bundle_components ?? []).map((c) => ({ component_item_id: c.id, quantity: c.pivot?.quantity ?? 1 })),
@@ -50,6 +53,28 @@ export default function EditItem({ item, brands, models, categories, classificat
         (item.bundle_components ?? []).forEach((c) => (map[c.id] = c.name));
         return map;
     });
+    const [nameExists, setNameExists] = useState(false);
+
+    useEffect(() => {
+        if (!data.name || data.name.trim().length < 2) {
+            setNameExists(false);
+            return;
+        }
+        const controller = new AbortController();
+        const t = setTimeout(() => {
+            fetch(checkName.url({ query: { name: data.name, exclude_id: item.id } }), {
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                signal: controller.signal,
+            })
+                .then((r) => r.json())
+                .then((d) => setNameExists(!!d.exists))
+                .catch(() => setNameExists(false));
+        }, 300);
+        return () => {
+            clearTimeout(t);
+            controller.abort();
+        };
+    }, [data.name]);
 
     const toItems = (arr: { id: number; name: string; abbreviation?: string }[]) =>
         arr.map((x) => ({ value: String(x.id), label: x.abbreviation ? `${x.name} (${x.abbreviation})` : x.name }));
@@ -103,6 +128,9 @@ export default function EditItem({ item, brands, models, categories, classificat
                         <Label htmlFor="name">Name</Label>
                         <Input id="name" placeholder="e.g. Epson L5290 Printer" value={data.name} onChange={(e) => setData('name', e.target.value)} />
                         <span className="text-orange-600">{errors.name}</span>
+                        {nameExists && !errors.name && (
+                            <span className="text-orange-600">May kapareho na item na may ganitong pangalan.</span>
+                        )}
                     </div>
                     <div className="grid gap-2">
                         <Label>Brand</Label>
@@ -135,6 +163,61 @@ export default function EditItem({ item, brands, models, categories, classificat
                         {preview && (
                             <img src={preview} alt="Preview" className="mt-2 h-40 w-40 rounded border object-cover" />
                         )}
+                    </div>
+
+                    {item.images && item.images.length > 0 && (
+                        <div className="grid gap-2 md:col-span-2">
+                            <Label>Existing Images</Label>
+                            <div className="flex flex-wrap gap-2">
+                                {item.images.map((img) => (
+                                    <div key={img.id} className="relative">
+                                        <img src={`/storage/${img.path}`} alt="" className="h-24 w-24 rounded border object-cover" />
+                                        <button
+                                            type="button"
+                                            onClick={() => router.delete(`/items/${item.id}/images/${img.id}`, { onSuccess: () => toast.success('Image removed.') })}
+                                            className="absolute top-0 right-0 bg-red-600 text-white text-xs px-1 rounded"
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="grid gap-2 md:col-span-2">
+                        <Label htmlFor="images">Add Images (max 10)</Label>
+                        <Input id="images" type="file" accept="image/*" multiple onChange={(e) => setData('images', Array.from(e.target.files ?? []))} />
+                    </div>
+
+                    {item.attachments && item.attachments.length > 0 && (
+                        <div className="grid gap-2 md:col-span-2">
+                            <Label>Existing Attachments</Label>
+                            <ul className="text-sm space-y-1">
+                                {item.attachments.map((att) => (
+                                    <li key={att.id} className="flex items-center justify-between gap-2 rounded border px-2 py-1">
+                                        <a href={`/storage/${att.path}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+                                            {att.original_name}
+                                        </a>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-xs text-muted-foreground">{att.size ? Math.round(att.size / 1024) + ' KB' : ''}</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => router.delete(`/items/${item.id}/attachments/${att.id}`, { onSuccess: () => toast.success('Attachment removed.') })}
+                                                className="text-red-600 text-xs"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    <div className="grid gap-2 md:col-span-2">
+                        <Label htmlFor="attachments">Add Attachments (max 10MB each)</Label>
+                        <Input id="attachments" type="file" multiple onChange={(e) => setData('attachments', Array.from(e.target.files ?? []))} />
                     </div>
 
                     <div className="flex items-center space-x-2 md:col-span-2">

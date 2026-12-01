@@ -4,6 +4,22 @@ export interface BundleComponent {
     pivot?: { quantity: number };
 }
 
+export interface ItemImage {
+    id: number;
+    item_id: number;
+    path: string;
+    sort_order: number;
+}
+
+export interface ItemAttachment {
+    id: number;
+    item_id: number;
+    path: string;
+    original_name: string;
+    mime_type?: string | null;
+    size?: number | null;
+}
+
 export interface Item {
     id: number;
     name: string;
@@ -16,6 +32,7 @@ export interface Item {
     image?: string | null;
     is_bundle: boolean;
     is_active: boolean;
+    deleted_at?: string | null;
     created_by: number;
     brand?: { id: number; name: string } | null;
     model?: { id: number; name: string } | null;
@@ -23,6 +40,8 @@ export interface Item {
     classification?: { id: number; name: string } | null;
     unit?: { id: number; name: string; abbreviation?: string } | null;
     bundle_components?: BundleComponent[];
+    images?: ItemImage[];
+    attachments?: ItemAttachment[];
     deleteRequest?: { id: number; status: string } | null;
 }
 
