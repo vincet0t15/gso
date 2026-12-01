@@ -135,6 +135,13 @@ class RoleSeeder extends Seeder
             'items.delete',
             'items.manage',
 
+            // Properties (Property Registration) permissions
+            'properties.view',
+            'properties.create',
+            'properties.edit',
+            'properties.delete',
+            'properties.manage',
+
             // Classifications permissions
             'classifications.view',
             'classifications.create',

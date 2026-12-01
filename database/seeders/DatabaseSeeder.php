@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
             \Database\Seeders\CategorySeeder::class,
             \Database\Seeders\UnitSeeder::class,
             \Database\Seeders\ItemSeeder::class,
+            \Database\Seeders\PropertySeeder::class,
         ]);
     }
 }

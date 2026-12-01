@@ -4,6 +4,7 @@ import {
     Boxes,
     Briefcase,
     Building2,
+    ClipboardList,
     FolderGit2,
     LayoutGrid,
     Package,
@@ -27,6 +28,7 @@ import {
 } from '@/components/ui/sidebar';
 import { index as brandsIndex } from '@/routes/brands';
 import { index as itemsIndex } from '@/routes/items';
+import { index as propertiesIndex } from '@/routes/properties';
 import { index as categoriesIndex } from '@/routes/categories';
 import { index as classificationsIndex } from '@/routes/classifications';
 import { index as unitsIndex } from '@/routes/units';
@@ -51,6 +53,11 @@ const inventoryNavItems: NavItem[] = [
         title: 'Item Catalog',
         href: itemsIndex(),
         icon: Package,
+    },
+    {
+        title: 'Properties',
+        href: propertiesIndex(),
+        icon: ClipboardList,
     },
 ];
 
@@ -102,22 +109,11 @@ const masterDataNavItems: NavItem[] = [
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
+
 
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="icon" variant="inset">
+        <Sidebar collapsible="icon" variant="sidebar">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
@@ -137,7 +133,6 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

@@ -45,6 +45,15 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['permission:oems.edit'])->put('oems/{oem}', [\App\Http\Controllers\OemController::class, 'update'])->name('oems.update');
     Route::middleware(['permission:oems.delete'])->delete('oems/{oem}', [\App\Http\Controllers\OemController::class, 'destroy'])->name('oems.destroy');
 
+    // PROPERTIES (Property Registration)
+    Route::middleware(['permission:properties.view'])->get('properties', [\App\Http\Controllers\PropertyController::class, 'index'])->name('properties.index');
+    Route::middleware(['permission:properties.view'])->get('properties/item-options', [\App\Http\Controllers\PropertyController::class, 'itemOptions'])->name('properties.item-options');
+    Route::middleware(['permission:properties.create'])->get('properties/create', [\App\Http\Controllers\PropertyController::class, 'create'])->name('properties.create');
+    Route::middleware(['permission:properties.create'])->post('properties', [\App\Http\Controllers\PropertyController::class, 'store'])->name('properties.store');
+    Route::middleware(['permission:properties.edit'])->get('properties/{property}/edit', [\App\Http\Controllers\PropertyController::class, 'edit'])->name('properties.edit');
+    Route::middleware(['permission:properties.edit'])->put('properties/{property}', [\App\Http\Controllers\PropertyController::class, 'update'])->name('properties.update');
+    Route::middleware(['permission:properties.delete'])->delete('properties/{property}', [\App\Http\Controllers\PropertyController::class, 'destroy'])->name('properties.destroy');
+
     // ITEMS
     Route::middleware(['permission:items.view'])->get('items', [\App\Http\Controllers\ItemController::class, 'index'])->name('items.index');
     Route::middleware(['permission:items.view'])->get('items/component-options', [\App\Http\Controllers\ItemController::class, 'componentOptions'])->name('items.component-options');
