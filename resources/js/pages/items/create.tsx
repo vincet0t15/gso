@@ -18,12 +18,12 @@ interface Props {
     categories: { id: number; name: string }[];
     classifications: { id: number; name: string }[];
     units: { id: number; name: string; abbreviation?: string }[];
-    items: { id: number; name: string }[];
+    itemOptions: { id: number; name: string }[];
 }
 
 type BundleComponentForm = { component_item_id: number | null; quantity: number };
 
-export default function CreateItem({ brands, models, categories, classifications, units, items }: Props) {
+export default function CreateItem({ brands, models, categories, classifications, units, itemOptions }: Props) {
     const { data, setData, post, processing, errors } = useForm<ItemCreateRequest & { image: File | null }>({
         name: '',
         brand_id: null,
@@ -48,7 +48,11 @@ export default function CreateItem({ brands, models, categories, classifications
     const toItems = (arr: { id: number; name: string; abbreviation?: string }[]) =>
         arr.map((x) => ({ value: String(x.id), label: x.abbreviation ? `${x.name} (${x.abbreviation})` : x.name }));
 
-    const componentOptions = items.map((i) => ({ value: String(i.id), label: i.name }));
+    const selectedComponentIds = new Set((data.bundle_components ?? []).map((c) => c.component_item_id).filter(Boolean));
+    const componentOptionsFor = (idx: number) =>
+        itemOptions
+            .filter((i) => !selectedComponentIds.has(i.id) || (data.bundle_components?.[idx]?.component_item_id ?? 0) === i.id)
+            .map((i) => ({ value: String(i.id), label: i.name }));
 
     const addComponent = () => {
         setData('bundle_components', [...(data.bundle_components ?? []), { component_item_id: 0, quantity: 1 }]);
@@ -151,15 +155,16 @@ export default function CreateItem({ brands, models, categories, classifications
                             </div>
 
                             {(data.bundle_components ?? []).length === 0 && (
-                                <p className="text-sm text-muted-foreground">No components added yet.</p>
+                                <p className="text-sm text-muted-foreground">No components added yet. Add at least 1 component for a bundle.</p>
                             )}
+                            {errors.bundle_components && <p className="text-sm text-orange-600">{errors.bundle_components}</p>}
 
                             {(data.bundle_components ?? []).map((comp, idx) => (
                                 <div key={idx} className="grid gap-2 md:grid-cols-12 items-end">
                                     <div className="md:col-span-8 grid gap-2">
                                         <Label>Component Item</Label>
                                         <CustomComboBox
-                                            items={componentOptions}
+                                            items={componentOptionsFor(idx)}
                                             placeholder="Select component item"
                                             value={comp.component_item_id ? String(comp.component_item_id) : null}
                                             onSelect={(v) => updateComponent(idx, { component_item_id: v ? Number(v) : 0 })}

@@ -24,7 +24,7 @@ class ItemController extends Controller
             'categories' => Category::orderBy('name')->get(['id', 'name']),
             'classifications' => Classification::orderBy('name')->get(['id', 'name']),
             'units' => Unit::orderBy('name')->get(['id', 'name', 'abbreviation']),
-            'items' => Item::orderBy('name')->get(['id', 'name']),
+            'itemOptions' => Item::where('is_bundle', false)->orderBy('name')->get(['id', 'name']),
         ];
     }
 
@@ -68,9 +68,9 @@ class ItemController extends Controller
             'image' => 'nullable|image|max:2048',
             'is_bundle' => 'boolean',
             'is_active' => 'boolean',
-            'bundle_components' => 'nullable|array',
-            'bundle_components.*.component_item_id' => 'required_with:bundle_components|exists:items,id',
-            'bundle_components.*.quantity' => 'required_with:bundle_components|integer|min:1',
+            'bundle_components' => 'nullable|array|required_if:is_bundle,true|min:1',
+            'bundle_components.*.component_item_id' => 'required|distinct|exists:items,id',
+            'bundle_components.*.quantity' => 'required|integer|min:1',
         ]);
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('items', 'public');
@@ -93,9 +93,9 @@ class ItemController extends Controller
             'image' => 'nullable|image|max:2048',
             'is_bundle' => 'boolean',
             'is_active' => 'boolean',
-            'bundle_components' => 'nullable|array',
-            'bundle_components.*.component_item_id' => 'required_with:bundle_components|exists:items,id',
-            'bundle_components.*.quantity' => 'required_with:bundle_components|integer|min:1',
+            'bundle_components' => 'nullable|array|required_if:is_bundle,true|min:1',
+            'bundle_components.*.component_item_id' => 'required|distinct|exists:items,id',
+            'bundle_components.*.quantity' => 'required|integer|min:1',
         ]);
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('items', 'public');
