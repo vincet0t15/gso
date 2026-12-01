@@ -73,8 +73,7 @@ class PropertyIssuanceController extends Controller
         $properties = Property::with('classification')->whereIn('id', $validated['property_ids'])->get();
 
         // prevent duplicate active issuance
-        $alreadyIssued = PropertyIssuance::whereNull('cancelled_at')
-            ->join('property_issuance_items', 'property_issuance_items.issuance_id', '=', 'property_issuances.id')
+        $alreadyIssued = PropertyIssuance::join('property_issuance_items', 'property_issuance_items.issuance_id', '=', 'property_issuances.id')
             ->whereIn('property_issuance_items.property_id', $validated['property_ids'])
             ->pluck('property_issuance_items.property_id')
             ->all();
@@ -173,8 +172,7 @@ class PropertyIssuanceController extends Controller
         $this->authorize('viewAny', PropertyIssuance::class);
 
         $search = $request->input('search');
-        $issuedPropertyIds = \App\Models\PropertyIssuance::whereNull('cancelled_at')
-            ->join('property_issuance_items', 'property_issuance_items.issuance_id', '=', 'property_issuances.id')
+        $issuedPropertyIds = \App\Models\PropertyIssuance::join('property_issuance_items', 'property_issuance_items.issuance_id', '=', 'property_issuances.id')
             ->pluck('property_issuance_items.property_id');
 
         $items = Property::query()
